@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACS Varsity + GST Admission Batch 2025</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg-color: #1a1a2e;
+            --card-bg: #16213e;
+            --primary-color: #0f3460;
+            --secondary-color: #e94560;
+            --font-color: #dcdcdc;
+            --header-font-color: #ffffff;
+            --accent-glow: rgba(233, 69, 96, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--font-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: 30px;
+            background: linear-gradient(145deg, var(--bg-color), var(--primary-color));
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: var(--header-font-color);
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--header-font-color);
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+        
+        #today-schedule {
+             margin-bottom: 50px;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .day-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .day-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .today-highlight {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 25px var(--accent-glow);
+            animation: pulse 2s infinite, fadeInUp 0.5s ease-out forwards;
+        }
+
+        .day-header {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--header-font-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap; /* Added for responsiveness */
+        }
+
+        .day-header .day-name {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-left: 15px;
+            color: var(--font-color);
+        }
+        
+        .no-class-message {
+            text-align: center;
+            font-size: 1.5rem;
+            padding: 50px 20px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--primary-color);
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .class-entry {
+            display: grid;
+            grid-template-columns: 85px 1fr; /* Mobile-first layout */
+            gap: 15px 20px;
+            align-items: center;
+            border-bottom: 1px solid var(--primary-color);
+            padding: 20px 0;
+        }
+
+        .class-entry:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .class-entry:first-child {
+            padding-top: 0;
+        }
+
+        .class-time {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .class-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .class-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--header-font-color);
+        }
+        
+        .class-topic, .class-subject, .class-instructor {
+            font-size: 0.95rem;
+            color: var(--font-color);
+        }
+        
+        .class-instructor-wrapper {
+            /* On mobile, this will flow with details */
+        }
+
+        .class-instructor {
+            font-style: italic;
+        }
+        
+        .class-topic strong {
+            color: var(--secondary-color);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 25px var(--accent-glow);
+            }
+            50% {
+                box-shadow: 0 0 40px var(--accent-glow);
+            }
+            100% {
+                box-shadow: 0 0 25px var(--accent-glow);
+            }
+        }
+
+        /* --- Media Queries for Responsiveness --- */
+
+        /* Tablet and Desktop Styles */
+        @media (min-width: 768px) {
+            .class-entry {
+                grid-template-columns: 120px 1.5fr 1fr;
+            }
+            .class-details {
+                grid-column: 2 / 3;
+            }
+            .class-instructor-wrapper {
+                 grid-column: 3 / 4;
+                 text-align: right;
+                 font-size: 1.1rem;
+                 align-self: center;
+            }
+             .class-title {
+                font-size: 1.2rem;
+            }
+            .class-topic, .class-subject, .class-instructor {
+                font-size: 1rem;
+            }
+             .class-time {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 767px) {
+            .container {
+                padding: 10px;
+            }
+            header {
+                padding: 30px 15px;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .day-card {
+                padding: 20px;
+            }
+            .day-header {
+                font-size: 1.4rem;
+            }
+            .day-header .day-name {
+                 font-size: 1rem;
+                 margin-left: 10px;
+            }
+            .no-class-message {
+                font-size: 1.2rem;
+            }
+            /* Stack instructor info below details on mobile */
+            .class-instructor-wrapper {
+                grid-column: 2 / 3; /* Place it in the second column */
+                padding-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>ACS Varsity + GST Admission Private Batch 2025</h1>
+        </header>
+
+        <main>
+            <section id="today-schedule">
+                <h2 class="section-title">Today's Classes</h2>
+                <div id="today-schedule-content" class="schedule-grid">
+                    </div>
+            </section>
+
+            <section id="full-schedule">
+                <h2 class="section-title">Complete Routine</h2>
+                <div id="full-schedule-content" class="schedule-grid">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const routineData = [
+            { date: '3 September 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস', instructor: 'Dr. Fahad' },
+            { date: '3 September 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'ভেক্টর - 1', instructor: 'M Mashrur Hussain' },
+            { date: '4 September 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'ম্যাট্রিক্স ও নির্ণায়ক - 1', instructor: 'Abhi Datta Tushar' },
+            { date: '5 September 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'গুণগত রসায়ন - 1', instructor: 'Nazmus Sakib' },
+            { date: '5 September 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'গুণগত রসায়ন - 1', instructor: 'Hemel' },
+            { date: '7 September 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'ম্যাট্রিক্স ও নির্ণায়ক - 2', instructor: 'Abhi Datta Tushar' },
+            { date: '8 September 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'প্রাণীর বিভিন্নতা ও শ্রেণীবিন্যাস', instructor: 'Rizvi Touhid' },
+            { date: '8 September 2025', day: 'Monday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'রক্ত ও সংবহন - 1', instructor: 'Dr. Tofael' },
+            { date: '8 September 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'ভেক্টর - 2', instructor: 'M Mashrur Hussain' },
+            { date: '9 September 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'গুণগত রসায়ন - 2', instructor: 'Nazmus Sakib' },
+            { date: '9 September 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'গুণগত রসায়ন - 2', instructor: 'Hemel' },
+            { date: '10 September 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'টিস্যু ও টিস্যুতন্ত্র', instructor: 'Hasnat Shuvro' },
+            { date: '10 September 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'রক্ত ও সংবহন - 2', instructor: 'Dr. Tofael' },
+            { date: '10 September 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'ভেক্টর - 3', instructor: 'M Mashrur Hussain' },
+            { date: '11 September 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'সরলরেখা - 1', instructor: 'Kazi Rakibul Hasan' },
+            { date: '12 September 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'গুণগত রসায়ন - 3', instructor: 'Nazmus Sakib' },
+            { date: '12 September 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'গুণগত রসায়ন - 3', instructor: 'Hemel' },
+            { date: '14 September 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'সরলরেখা - 2', instructor: 'Kazi Rakibul Hasan' },
+            { date: '15 September 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'কোষ বিভাজন', instructor: 'Rizvi Touhid' },
+            { date: '15 September 2025', day: 'Monday', time: '08:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'কোষ বিভাজন', instructor: 'Dr. Fahad' },
+            { date: '15 September 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'কাজ, ক্ষমতা ও শক্তি - 1', instructor: 'M Mashrur Hussain' },
+            { date: '16 September 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন- 1', instructor: 'Nazmus Sakib' },
+            { date: '16 September 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'গুণগত রসায়ন - 4', instructor: 'Hemel' },
+            { date: '17 September 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'রক্ত ও সংবহন - ১', instructor: 'Hasnat Shuvro' },
+            { date: '17 September 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'কোষ ও কোষের গঠন -1', instructor: 'Dr. Tofael' },
+            { date: '17 September 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'কাজ, ক্ষমতা ও শক্তি - 2', instructor: 'M Mashrur Hussain' },
+            { date: '18 September 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'সরলরেখা - 3', instructor: 'Kazi Rakibul Hasan' },
+            { date: '19 September 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন- 2', instructor: 'Nazmus Sakib' },
+            { date: '19 September 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন- 1', instructor: 'Mottasin Pahlovi' },
+            { date: '20 September 2025', day: 'Saturday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'নিউটনীয় বলবিদ্যা - ১', instructor: 'Apurbo Opu' },
+            { date: '21 September 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'বৃত্ত - 1', instructor: 'Kazi Rakibul Hasan' },
+            { date: '22 September 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'রক্ত ও সংবহন - ২', instructor: 'Hasnat Shuvro' },
+            { date: '22 September 2025', day: 'Monday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'কোষ ও কোষের গঠন - 2', instructor: 'Dr. Tofael' },
+            { date: '22 September 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'নিউটনীয় বলবিদ্যা - ২', instructor: 'Apurbo Opu' },
+            { date: '23 September 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন- 3', instructor: 'Nazmus Sakib' },
+            { date: '23 September 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন- 2', instructor: 'Mottasin Pahlovi' },
+            { date: '24 September 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'নগ্নবীজী ও আবৃতবীজী - ১', instructor: 'Rizvi Touhid' },
+            { date: '24 September 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'নগ্নবীজী ও আবৃতবীজী - 1', instructor: 'Dr. Fahad' },
+            { date: '24 September 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'নিউটনীয় বলবিদ্যা - ৩', instructor: 'Apurbo Opu' },
+            { date: '25 September 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'বৃত্ত - 2', instructor: 'Kazi Rakibul Hasan' },
+            { date: '26 September 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'রাসায়নিক পরিবর্তন - 1', instructor: 'Nazmus Sakib' },
+            { date: '26 September 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন- 3', instructor: 'Mottasin Pahlovi' },
+            { date: '27 September 2025', day: 'Saturday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'নিউটনীয় বলবিদ্যা - ৪', instructor: 'Apurbo Opu' },
+            { date: '28 September 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত -1', instructor: 'Abhi Datta Tushar' },
+            { date: '29 September 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'নগ্নবীজী ও আবৃতবীজী - ২', instructor: 'Rizvi Touhid' },
+            { date: '29 September 2025', day: 'Monday', time: '08:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'নগ্নবীজী ও আবৃতবীজী - 2', instructor: 'Dr. Fahad' },
+            { date: '29 September 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'মহাকর্ষ ও অভিকর্ষ - 1', instructor: 'Apurbo Opu' },
+            { date: '1 October 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'প্রাণির পরিচিতি - ১', instructor: 'Rizvi Touhid' },
+            { date: '1 October 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'মহাকর্ষ ও অভিকর্ষ - 2', instructor: 'Apurbo Opu' },
+            { date: '3 October 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'রাসায়নিক পরিবর্তন - 2', instructor: 'Nazmus Sakib' },
+            { date: '3 October 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন- 4', instructor: 'Mottasin Pahlovi' },
+            { date: '5 October 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত - 2', instructor: 'Abhi Datta Tushar' },
+            { date: '6 October 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'প্রাণির পরিচিতি - ২', instructor: 'Rizvi Touhid' },
+            { date: '6 October 2025', day: 'Monday', time: '08:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'প্রাণীর পরিচিতি - 1', instructor: 'Dr. Fahad' },
+            { date: '6 October 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'মহাকর্ষ ও অভিকর্ষ - 2', instructor: 'Apurbo Opu' },
+            { date: '7 October 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'রাসায়নিক পরিবর্তন - 3', instructor: 'Nazmus Sakib' },
+            { date: '7 October 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'রাসায়নিক পরিবর্তন - 1', instructor: 'Mottasin Pahlovi' },
+            { date: '8 October 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'উদ্ভিদ শারীরতত্ত্ব - ১', instructor: 'Hasnat Shuvro' },
+            { date: '8 October 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'প্রাণীর পরিচিতি - 2', instructor: 'Dr. Fahad' },
+            { date: '8 October 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'পর্যাবৃত্ত গতি - 1', instructor: 'M Mashrur Hussain' },
+            { date: '9 October 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'বিপরীত ত্রিকোণমিতিক ফাংশন - 1', instructor: 'Abhi Datta Tushar' },
+            { date: '10 October 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'কর্মমুখী রসায়ন', instructor: 'Nazmus Sakib' },
+            { date: '10 October 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'রাসায়নিক পরিবর্তন - 2', instructor: 'Mottasin Pahlovi' },
+            { date: '12 October 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'বিপরীত ত্রিকোণমিতিক ফাংশন - 2', instructor: 'Abhi Datta Tushar' },
+            { date: '13 October 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'উদ্ভিদ শারীরতত্ত্ব - ২', instructor: 'Hasnat Shuvro' },
+            { date: '13 October 2025', day: 'Monday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'উদ্ভিদ শারীরতত্ত্ব - 1', instructor: 'Dr. Tofael' },
+            { date: '13 October 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'পর্যাবৃত্ত গতি - 2', instructor: 'M Mashrur Hussain' },
+            { date: '14 October 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিমাণগত রসায়ন - 1', instructor: 'Nazmus Sakib' },
+            { date: '14 October 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'রাসায়নিক পরিবর্তন - 3', instructor: 'Mottasin Pahlovi' },
+            { date: '15 October 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'জিনতত্ত্ব ও বিবর্তন - ১', instructor: 'Hasnat Shuvro' },
+            { date: '15 October 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'উদ্ভিদ শারীরতত্ত্ব - 2', instructor: 'Dr. Tofael' },
+            { date: '15 October 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব - 1', instructor: 'M Mashrur Hussain' },
+            { date: '16 October 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'অন্তরীকরণ - 1', instructor: 'Abhi Datta Tushar' },
+            { date: '17 October 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিমাণগত রসায়ন - 2', instructor: 'Nazmus Sakib' },
+            { date: '17 October 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 1st Paper', topic: 'কর্মমুখী রসায়ন', instructor: 'Hemel' },
+            { date: '19 October 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'অন্তরীকরণ - 2', instructor: 'Abhi Datta Tushar' },
+            { date: '20 October 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'জিনতত্ত্ব ও বিবর্তন - ২', instructor: 'Hasnat Shuvro' },
+            { date: '20 October 2025', day: 'Monday', time: '08:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'শ্বসন ও শ্বাসক্রিয়া', instructor: 'Dr. Fahad' },
+            { date: '20 October 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব - 2', instructor: 'M Mashrur Hussain' },
+            { date: '21 October 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিবেশ রসায়ন - 1', instructor: 'Nazmus Sakib' },
+            { date: '21 October 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিমাণগত রসায়ন - 1', instructor: 'Mottasin Pahlovi' },
+            { date: '22 October 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'শ্বসন ও শ্বাসক্রিয়া', instructor: 'Hasnat Shuvro' },
+            { date: '22 October 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'চলন ও অঙ্গচালনা - 1', instructor: 'Dr. Fahad' },
+            { date: '22 October 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'ভৌত জগত ও পরিমাপ', instructor: 'M Mashrur Hussain' },
+            { date: '23 October 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'অন্তরীকরণ - 3', instructor: 'Abhi Datta Tushar' },
+            { date: '24 October 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিবেশ রসায়ন - 2', instructor: 'Nazmus Sakib' },
+            { date: '24 October 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিমাণগত রসায়ন - 2', instructor: 'Mottasin Pahlovi' },
+            { date: '25 October 2025', day: 'Saturday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'তাপগতিবিদ্যা - 1', instructor: 'Apurbo Opu' },
+            { date: '26 October 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'অন্তরীকরণ - 4', instructor: 'Abhi Datta Tushar' },
+            { date: '27 October 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'চলন ও অঙ্গচালনা - ১', instructor: 'Hasnat Shuvro' },
+            { date: '27 October 2025', day: 'Monday', time: '08:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'চলন ও অঙ্গচালনা - 2', instructor: 'Dr. Fahad' },
+            { date: '27 October 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'তাপগতিবিদ্যা - 2', instructor: 'Apurbo Opu' },
+            { date: '28 October 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'তড়িৎ রসায়ন - 1', instructor: 'Nazmus Sakib' },
+            { date: '28 October 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিমাণগত রসায়ন - 3', instructor: 'Mottasin Pahlovi' },
+            { date: '29 October 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'চলন ও অঙ্গচালনা - ২', instructor: 'Hasnat Shuvro' },
+            { date: '29 October 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'টিস্যু ও টিস্যুতন্ত্র', instructor: 'Dr. Tofael' },
+            { date: '29 October 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'পদার্থের গাঠনিক ধর্ম - ১', instructor: 'Apurbo Opu' },
+            { date: '30 October 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'যোগজীকরণ - 1', instructor: 'Abhi Datta Tushar' },
+            { date: '31 October 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'তড়িৎ রসায়ন - 2', instructor: 'Nazmus Sakib' },
+            { date: '31 October 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিবেশ রসায়ন - 1', instructor: 'Hemel' },
+            { date: '1 November 2025', day: 'Saturday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 1st Paper', topic: 'পদার্থের গাঠনিক ধর্ম - ২', instructor: 'Apurbo Opu' },
+            { date: '2 November 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'যোগজীকরণ - 2', instructor: 'Abhi Datta Tushar' },
+            { date: '3 November 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'অনুজীব - ১', instructor: 'Rizvi Touhid' },
+            { date: '3 November 2025', day: 'Monday', time: '08:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'পরিপাক ও শোষণ - 1', instructor: 'Dr. Fahad' },
+            { date: '3 November 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'চল তড়িৎ - 1', instructor: 'M Mashrur Hussain' },
+            { date: '4 November 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-1', instructor: 'Nazmus Sakib' },
+            { date: '4 November 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিবেশ রসায়ন - 2', instructor: 'Hemel' },
+            { date: '5 November 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'অনুজীব - ২', instructor: 'Rizvi Touhid' },
+            { date: '5 November 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'পরিপাক ও শোষণ - 2', instructor: 'Dr. Fahad' },
+            { date: '5 November 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'চল তড়িৎ - 2', instructor: 'M Mashrur Hussain' },
+            { date: '6 November 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 1st Paper', topic: 'যোগজীকরণ - 3', instructor: 'Abhi Datta Tushar' },
+            { date: '7 November 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-2', instructor: 'Nazmus Sakib' },
+            { date: '7 November 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'পরিবেশ রসায়ন - 3', instructor: 'Hemel' },
+            { date: '8 November 2025', day: 'Saturday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-3', instructor: 'Nazmus Sakib' },
+            { date: '8 November 2025', day: 'Saturday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'তড়িৎ রসায়ন - 1', instructor: 'Mottasin Pahlovi' },
+            { date: '9 November 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'জটিল সংখ্যা - 1', instructor: 'Kazi Rakibul Hasan' },
+            { date: '10 November 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'পরিপাক ও শোষণ - ১', instructor: 'Rizvi Touhid' },
+            { date: '10 November 2025', day: 'Monday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'জীবপ্রযুক্তি', instructor: 'Dr. Tofael' },
+            { date: '10 November 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'চল তড়িৎ - 3', instructor: 'M Mashrur Hussain' },
+            { date: '11 November 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-4', instructor: 'Nazmus Sakib' },
+            { date: '11 November 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'তড়িৎ রসায়ন - 2', instructor: 'Mottasin Pahlovi' },
+            { date: '12 November 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 2nd Paper', topic: 'পরিপাক ও শোষণ - ২', instructor: 'Rizvi Touhid' },
+            { date: '12 November 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'জিনতত্ত্ব ও বিবর্তন - 1', instructor: 'Dr. Tofael' },
+            { date: '12 November 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'স্থির তড়িৎ - ১', instructor: 'Apurbo Opu' },
+            { date: '13 November 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'জটিল সংখ্যা - 2', instructor: 'Kazi Rakibul Hasan' },
+            { date: '14 November 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-5', instructor: 'Nazmus Sakib' },
+            { date: '14 November 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-1', instructor: 'Hemel' },
+            { date: '16 November 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'বহুপদী ও বহুপদীর সমীকরণ - 1', instructor: 'Abhi Datta Tushar' },
+            { date: '17 November 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'কোষ ও এর গঠন - ১', instructor: 'Rizvi Touhid' },
+            { date: '17 November 2025', day: 'Monday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 2nd paper', topic: 'জিনতত্ত্ব ও বিবর্তন - 2', instructor: 'Dr. Tofael' },
+            { date: '17 November 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'স্থির তড়িৎ - ২', instructor: 'Apurbo Opu' },
+            { date: '18 November 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-6', instructor: 'Nazmus Sakib' },
+            { date: '18 November 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-2', instructor: 'Hemel' },
+            { date: '19 November 2025', day: 'Wednesday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'কোষ ও এর গঠন - ২', instructor: 'Rizvi Touhid' },
+            { date: '19 November 2025', day: 'Wednesday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'অণুজীব - 1', instructor: 'Dr. Tofael' },
+            { date: '19 November 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'স্থির তড়িৎ - ৩', instructor: 'Apurbo Opu' },
+            { date: '20 November 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'বহুপদী ও বহুপদীর সমীকরণ - 2', instructor: 'Abhi Datta Tushar' },
+            { date: '21 November 2025', day: 'Friday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-7', instructor: 'Nazmus Sakib' },
+            { date: '21 November 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-3', instructor: 'Hemel' },
+            { date: '22 November 2025', day: 'Saturday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'আধুনিক পদার্থবিজ্ঞান - ১', instructor: 'Apurbo Opu' },
+            { date: '23 November 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'কণিক - 1', instructor: 'Kazi Rakibul Hasan' },
+            { date: '24 November 2025', day: 'Monday', time: '10:00 AM', course: 'ACS Varsity Biology Private Batch 2025', subject: 'Biology 1st Paper', topic: 'জীব প্রযুক্তি', instructor: 'Hasnat Shuvro' },
+            { date: '24 November 2025', day: 'Monday', time: '07:00 PM', course: 'ACS Varsity + Engineering Biology Private Batch 2025', subject: 'Biology 1st paper', topic: 'অণুজীব - 2', instructor: 'Dr. Tofael' },
+            { date: '24 November 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'আধুনিক পদার্থবিজ্ঞান - ২', instructor: 'Apurbo Opu' },
+            { date: '25 November 2025', day: 'Tuesday', time: '03:00 PM', course: 'ACS Varsity Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-8', instructor: 'Nazmus Sakib' },
+            { date: '25 November 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-4', instructor: 'Hemel' },
+            { date: '26 November 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'ভৌত আলোকবিজ্ঞান - ১', instructor: 'M Mashrur Hussain' },
+            { date: '27 November 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'কণিক - 2', instructor: 'Kazi Rakibul Hasan' },
+            { date: '28 November 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-5', instructor: 'Hemel' },
+            { date: '30 November 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'কণিক - 3', instructor: 'Kazi Rakibul Hasan' },
+            { date: '1 December 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'ভৌত আলোকবিজ্ঞান - ২', instructor: 'M Mashrur Hussain' },
+            { date: '2 December 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-6', instructor: 'Mottasin Pahlovi' },
+            { date: '3 December 2025', day: 'Wednesday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'সেঅর্ধ-পরিবাহী ও ইলেকট্রনিক্স - ১', instructor: 'M Mashrur Hussain' },
+            { date: '4 December 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'স্থিতিবিদ্যা - 1', instructor: 'Kazi Rakibul Hasan' },
+            { date: '5 December 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-7', instructor: 'Mottasin Pahlovi' },
+            { date: '7 December 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'স্থিতিবিদ্যা - 2', instructor: 'Kazi Rakibul Hasan' },
+            { date: '8 December 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'সেঅর্ধ-পরিবাহী ও ইলেকট্রনিক্স - ২', instructor: 'M Mashrur Hussain' },
+            { date: '9 December 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-8', instructor: 'Mottasin Pahlovi' },
+            { date: '11 December 2025', day: 'Thursday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'সমতলে বস্তুকণার গতি - 1', instructor: 'Kazi Rakibul Hasan' },
+            { date: '12 December 2025', day: 'Friday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-9', instructor: 'Mottasin Pahlovi' },
+            { date: '13 December 2025', day: 'Saturday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান - ১', instructor: 'Apurbo Opu' },
+            { date: '14 December 2025', day: 'Sunday', time: '09:00 PM', course: 'ACS Varsity + Medical Higher Math Private Batch 2025', subject: 'Higher Math 2nd Paper', topic: 'সমতলে বস্তুকণার গতি - 2', instructor: 'Kazi Rakibul Hasan' },
+            { date: '15 December 2025', day: 'Monday', time: '09:00 PM', course: 'ACS Varsity Physics 2025', subject: 'Physics 2nd Paper', topic: 'পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান - ২', instructor: 'Apurbo Opu' },
+            { date: '16 December 2025', day: 'Tuesday', time: '09:00 PM', course: 'ACS Varsity + Medical Chemistry Private Batch 2025', subject: 'Chemistry 2nd Paper', topic: 'জৈব রসায়ন-10', instructor: 'Mottasin Pahlovi' }
+        ];
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // NOTE: This uses the actual current date of the user's computer.
+            const now = new Date();
+            
+            // To test with a specific date from the schedule, uncomment the line below:
+            // const now = new Date('2025-09-08T10:00:00'); 
+            
+            const todayScheduleContainer = document.getElementById('today-schedule-content');
+            const fullScheduleContainer = document.getElementById('full-schedule-content');
+
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const todayString = now.toLocaleDateString('en-US', options).replace(/,/, '');
+
+            // 1. Filter and render today's classes
+            const todaysClasses = routineData.filter(cls => cls.date === todayString);
+            
+            if (todaysClasses.length > 0) {
+                 const todayCard = createDayCard(todaysClasses[0].date, todaysClasses[0].day, todaysClasses, true);
+                 todayScheduleContainer.appendChild(todayCard);
+            } else {
+                todayScheduleContainer.innerHTML = `<div class="no-class-message">No classes scheduled for today! ✨</div>`;
+            }
+
+            // 2. Group all classes by date for the full schedule
+            const groupedByDate = routineData.reduce((acc, cls) => {
+                if (!acc[cls.date]) {
+                    acc[cls.date] = [];
+                }
+                acc[cls.date].push(cls);
+                return acc;
+            }, {});
+
+            // 3. Render the full schedule
+            for (const date in groupedByDate) {
+                const classes = groupedByDate[date];
+                const dayCard = createDayCard(date, classes[0].day, classes, false);
+                fullScheduleContainer.appendChild(dayCard);
+            }
+            
+            // 4. Set up intersection observer for scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            document.querySelectorAll('.day-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+
+        function createDayCard(date, day, classes, isToday) {
+            const card = document.createElement('div');
+            card.className = 'day-card';
+            if(isToday) {
+                card.classList.add('today-highlight');
+            }
+
+            let classesHtml = '';
+            classes.forEach(cls => {
+                classesHtml += `
+                    <div class="class-entry">
+                        <div class="class-time">${cls.time}</div>
+                        <div class="class-details">
+                            <div class="class-title">${cls.course}</div>
+                            <div class="class-subject">${cls.subject}</div>
+                            <div class="class-topic"><strong>Topic:</strong> ${cls.topic || 'Not specified'}</div>
+                        </div>
+                        <div class="class-instructor-wrapper">
+                             <div class="class-instructor"><strong>Instructor:</strong> ${cls.instructor}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="day-header">
+                    ${date}
+                    <span class="day-name">${day}</span>
+                </div>
+                ${classesHtml}
+            `;
+            return card;
+        }
+
+    </script>
+</body>
+</html>
